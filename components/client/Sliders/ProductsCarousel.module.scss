@@ -1,5 +1,32 @@
 @use '../../../styles/utils' as utils;
 
+.slider-container {
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 31px;
+
+  @include utils.on-tablet {
+    font-size: 32px;
+    line-height: 41px;
+  }
+}
+
+.arrows {
+  display: flex;
+  gap: 16px;
+}
+
 .slider {
   position: static;
   grid-column: 1 / -1;
@@ -10,17 +37,16 @@
 }
 
 .arrow {
-  position: absolute;
-  top: 0;
-  right: 0;
+  cursor: pointer;
 
   display: block;
 
   box-sizing: border-box;
   width: 32px;
   height: 32px;
-  border: 1px solid #E2E6E9;
+  border: 1px solid utils.$elements;
 
+  background-image: url(/img/icons/arrow-up.svg);
   background-repeat: no-repeat;
   background-position: center;
 
@@ -31,28 +57,25 @@
   }
 
   &:hover {
-    border: 1px solid #B4BDC3;
-    background-color: #FAFBFC;
-    background-position: center;
+    border-color: utils.$icons;
+    background-color: utils.$hover;
+  }
+
+  &.swiper-button-disabled {
+    opacity: 0.5;
+    cursor: default;
+
+    &:hover {
+      border-color: utils.$elements;
+      background-color: transparent;
+    }
   }
 }
 
 .next {
   transform: rotateZ(90deg);
-
-  &:hover {
-    background-color: utils.$hover;
-    background-repeat: no-repeat;
-  }
 }
 
 .prev {
-  right: 60px;
-  left: auto;
   transform: rotateZ(-90deg);
-
-  &:hover {
-    background-color: utils.$hover;
-    background-repeat: no-repeat;
-  }
 }

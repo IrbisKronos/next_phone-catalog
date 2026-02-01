@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProducts, getProductById, getProductDetails, getSuggestedProducts } from '@/lib/api/products';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs/Breadcrumbs';
+import { GoToBack } from '@/components/client/GoToBack/GoToBack';
 import { ImagesCarousel } from '@/components/client/Sliders/ImagesCarousel';
 import { ProductVariations } from '@/components/client/ProductVariations/ProductVariations';
 import { ProductActions } from '@/components/client/ProductActions/ProductActions';
@@ -60,6 +61,8 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className={styles.product}>
       <Breadcrumbs category={product.category} productName={product.name} className={styles.breadcrumbs} />
+
+      <GoToBack className={styles.back} />
 
       <h1 className={styles.title}>{details.name}</h1>
 

@@ -3,7 +3,7 @@
 .breadcrumbs {
   display: flex;
   gap: 8px;
-  align-items: flex-start;
+  align-items: center;
 
   font-size: 12px;
   line-height: 15px;
@@ -11,6 +11,7 @@
   &__item {
     display: flex;
     align-items: center;
+    white-space: nowrap;
 
     &--link {
       transition: all .3s;
@@ -22,6 +23,10 @@
 
     &--last {
       color: utils.$secondary;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      min-width: 0;
     }
   }
 }

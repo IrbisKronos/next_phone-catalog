@@ -13,15 +13,33 @@ import styles from './ProductsCarousel.module.scss';
 
 interface Props {
   products: Product[];
+  title?: string;
 }
 
-export const ProductsCarousel: React.FC<Props> = React.memo(({ products }) => {
+export const ProductsCarousel: React.FC<Props> = React.memo(({ products, title }) => {
   const filteredProducts = useMemo(() => {
     return products.filter((_, index) => index < 20);
   }, [products]);
 
   return (
     <div className={styles['slider-container']}>
+      <div className={styles.header}>
+        {title && <h2 className={styles.title}>{title}</h2>}
+
+        <div className={styles.arrows}>
+          <button
+            type="button"
+            className={classNames(styles.arrow, styles.prev)}
+            aria-label="Previous"
+          />
+          <button
+            type="button"
+            className={classNames(styles.arrow, styles.next)}
+            aria-label="Next"
+          />
+        </div>
+      </div>
+
       <Swiper
         modules={[Navigation]}
         spaceBetween={16}
@@ -48,10 +66,6 @@ export const ProductsCarousel: React.FC<Props> = React.memo(({ products }) => {
           </SwiperSlide>
         ))}
       </Swiper>
-
-      {/* Custom Navigation Arrows */}
-      <div className={classNames(styles.arrow, styles.prev)} />
-      <div className={classNames(styles.arrow, styles.next)} />
     </div>
   );
 });

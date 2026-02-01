@@ -19,13 +19,16 @@ export const Breadcrumbs: React.FC<Props> = ({
   products = [],
   classNameProps = '',
   className = '',
+  productName,
 }) => {
   const pathname = usePathname();
   const breadcrumbs = pathname.split('/').filter(path => path);
 
-  const currentProduct = products.find(
-    product => product.itemId === breadcrumbs[breadcrumbs.length - 1],
-  ) || { name: breadcrumbs[breadcrumbs.length - 1] };
+  const lastSegment = breadcrumbs[breadcrumbs.length - 1];
+  const currentProduct = productName
+    ? { name: productName }
+    : products.find(product => product.itemId === lastSegment)
+      || { name: lastSegment };
 
   breadcrumbs.pop();
   breadcrumbs.push(currentProduct.name);
