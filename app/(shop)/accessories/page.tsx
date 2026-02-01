@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { getProductsByCategory } from '@/lib/api/products';
-import { sortProducts, paginateProducts, getTotalPages, SortType } from '@/lib/api/filters';
+import { sortProducts, paginateProducts, getTotalPages, parseSortParam } from '@/lib/api/filters';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs/Breadcrumbs';
 import { Dropdown } from '@/components/client/Filters/Dropdown';
 import { ProductCard } from '@/components/shared/ProductCard/ProductCard';
@@ -29,8 +29,8 @@ export default async function AccessoriesPage({ searchParams }: Props) {
   const params = await searchParams;
   const products = await getProductsByCategory('accessories');
 
-  const sort = (params.sort || 'year') as SortType;
-  const perPage = params.perPage ? Number(params.perPage) : products.length;
+  const sort = parseSortParam(params.sort);
+  const perPage = params.perPage ? Number(params.perPage) : 16;
   const currentPage = Number(params.page) || 1;
 
   const sortedProducts = sortProducts(products, sort);

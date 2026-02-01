@@ -25,6 +25,7 @@ export const Dropdown: React.FC<Props> = ({ name, className }) => {
       name === 'sort' ? Object.values(SortBy) : Object.values(ItemsOnPage),
     [name],
   );
+  const defaultValue = name === 'sort' ? options[0] : ItemsOnPage.count3;
 
   const fieldRef = useRef<HTMLDivElement | null>(null);
   const optionListRef = useRef<HTMLUListElement | null>(null);
@@ -55,7 +56,7 @@ export const Dropdown: React.FC<Props> = ({ name, className }) => {
   const chooseOption = (item: string) => {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (item === options[0]) {
+    if (item === defaultValue) {
       params.delete(name);
     } else {
       params.set(name, item);
@@ -79,7 +80,7 @@ export const Dropdown: React.FC<Props> = ({ name, className }) => {
         })}
         onClick={showOptionList}
       >
-        {search ? search : options[0]}
+        {search ? search : defaultValue}
         <span
           className={classNames('icon', 'icon--arrow', {
             'icon--arrow--down': !openDropdown,
@@ -99,7 +100,7 @@ export const Dropdown: React.FC<Props> = ({ name, className }) => {
               key={index}
               className={classNames(styles.dropdown__item, {
                 [styles['dropdown__item--active']]:
-                  search === item || (!search && index === 0),
+                  search === item || (!search && item === defaultValue),
               })}
               onClick={() => chooseOption(item)}
             >

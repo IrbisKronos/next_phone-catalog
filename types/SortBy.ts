@@ -5,8 +5,9 @@ export enum SortBy {
 }
 
 export enum ItemsOnPage {
-  all = 'All',
   count1 = '4',
   count2 = '8',
   count3 = '16',
+  count4 = '32',
+  all = 'All',
 }

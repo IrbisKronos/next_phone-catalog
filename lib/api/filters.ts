@@ -1,9 +1,17 @@
 import { Product } from '@/types/Product';
+import { SortBy } from '@/types/SortBy';
 
-/**
- * Sort types supported by the catalog
- */
 export type SortType = 'name' | 'price' | 'year';
+
+const sortParamMap: Record<string, SortType> = {
+  [SortBy.age]: 'year',
+  [SortBy.name]: 'name',
+  [SortBy.price]: 'price',
+};
+
+export function parseSortParam(param: string | undefined): SortType {
+  return (param && sortParamMap[param]) || 'year';
+}
 
 /**
  * Sorts products by specified criteria
