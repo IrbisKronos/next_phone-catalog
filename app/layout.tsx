@@ -3,6 +3,7 @@ import { CartProvider } from '@/components/client/Cart/CartProvider';
 import { FavoritesProvider } from '@/components/client/Favorites/FavoritesProvider';
 import { MenuProvider } from '@/components/client/Header/MenuProvider';
 import { Header } from '@/components/client/Header/Header';
+import { MobileMenu } from '@/components/client/Header/MobileMenu';
 import { Footer } from '@/components/shared/Footer/Footer';
 import './globals.scss';
 
@@ -34,6 +35,7 @@ export default function RootLayout({
           <FavoritesProvider>
             <MenuProvider>
               <Header />
+              <MobileMenu />
               <main className="main">
                 <div className="container">
                   {children}

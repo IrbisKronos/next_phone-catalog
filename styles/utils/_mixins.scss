@@ -8,20 +8,8 @@
   }
 }
 
-@mixin on-small-tablet {
-  @media (min-width: $tablet-small-min-width) {
-    @content;
-  }
-}
-
 @mixin on-tablet {
   @media (min-width: $tablet-min-width) {
-    @content;
-  }
-}
-
-@mixin on-small-desktop {
-  @media (min-width: $desktop-small-min-width) {
     @content;
   }
 }
@@ -62,6 +50,10 @@
   @include on-desktop {
     --columns: 24;
   }
+}
+
+.container {
+  @include content-padding-inline;
 }
 
 @mixin font-ibm-plex-sans-light {
