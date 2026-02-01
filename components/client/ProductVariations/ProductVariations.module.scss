@@ -1,0 +1,61 @@
+@use '../../../styles/utils' as utils;
+
+.variations {
+  margin-bottom: 16px;
+
+  &__section {
+    padding: 16px 0;
+  }
+
+  &__label {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 15px;
+    color: utils.$secondary;
+    font-weight: 600;
+  }
+
+  &__colors {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__capacities {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__capacity {
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    min-width: 50px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid utils.$icons;
+
+    font-family: Mont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    color: utils.$primary;
+    text-decoration: none;
+
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: utils.$primary;
+    }
+
+    &--active {
+      pointer-events: none;
+      color: #fff;
+      background-color: utils.$primary;
+      border-color: utils.$primary;
+    }
+  }
+}

@@ -1,0 +1,280 @@
+@use '../styles/utils/variables';
+@use '../styles/utils/mixins';
+@use '../styles/utils/fonts';
+@use '../styles/utils/reset';
+
+// Import Bulma CSS
+@import 'bulma/css/bulma.css';
+
+// Override Bulma primary color with CSS variables
+:root {
+  --bulma-primary: #4219d0;
+  --bulma-link: #4219d0;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: Mont, sans-serif;
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.icon {
+  cursor: pointer;
+
+  display: block;
+
+  width: 16px;
+  height: 16px;
+
+  background-repeat: no-repeat;
+  background-position: center;
+
+  &--menu {
+    background-image: url(/img/icons/menu-burger-icon.svg);
+  }
+
+  &--home {
+    background-image: url(/img/icons/home.svg);
+  }
+
+  &--like {
+    background-image: url(/img/icons/like.svg);
+  }
+
+  &--heart-red {
+    background-image: url(/img/icons/heart-red.svg);
+  }
+
+  &--cart {
+    background-image: url(/img/icons/cart.svg);
+  }
+
+  &--close {
+    background-image: url(/img/icons/close.svg);
+  }
+
+  &--search {
+    background-image: url(/img/icons/search.svg);
+  }
+
+  &--minus {
+    background-image: url(/img/icons/minus.svg);
+  }
+
+  &--plus {
+    background-image: url(/img/icons/plus.svg);
+  }
+
+  &--arrow {
+    background-image: url(/img/icons/arrow-up.svg);
+    transition: transform 0.3s;
+
+    &--right {
+      transform: rotateZ(90deg);
+    }
+
+    &--left {
+      transform: rotateZ(-90deg);
+    }
+
+    &--down {
+      transform: rotateX(180deg);
+    }
+  }
+}
+
+.circle-color {
+  cursor: pointer;
+
+  position: relative;
+
+  display: block;
+
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid variables.$elements;
+  border-radius: 50%;
+
+  background-color: white;
+
+  transition: all .3s;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+  }
+
+  &:hover {
+    border-color: variables.$icons;
+  }
+
+  &--active {
+    pointer-events: none;
+    border-color: variables.$primary;
+  }
+
+  &--black {
+    background-color: variables.$primary;
+  }
+
+  &--green {
+    background-color: variables.$green;
+  }
+
+  &--yellow {
+    background-color: yellow;
+  }
+
+  &--purple {
+    background-color: purple;
+  }
+
+  &--rosegold {
+    background-color: variables.$rosegold;
+  }
+
+  &--red {
+    background-color: variables.$red;
+  }
+
+  &--silver {
+    background-color: variables.$elements;
+  }
+
+  &--spacegray {
+    background-color: variables.$secondary;
+  }
+
+  &--gold {
+    background-color: variables.$gold;
+  }
+
+  &--midnightgreen {
+    background-color: variables.$midnightgreen;
+  }
+
+  &--skyblue {
+    background-color: variables.$blue;
+  }
+}
+
+.main {
+  flex: 1;
+  box-sizing: border-box;
+  padding-top: 48px;
+
+  @include mixins.on-desktop {
+    padding-top: 64px;
+  }
+}
+
+.container {
+  max-width: variables.$desktop-min-width;
+  margin: 0 auto;
+  padding-inline: 16px;
+
+  @include mixins.on-tablet {
+    padding-inline: 24px;
+  }
+
+  @include mixins.on-desktop {
+    padding-inline: 32px;
+  }
+}
+
+.section {
+  margin-bottom: 56px;
+
+  @include mixins.page-grid;
+
+  @media (min-width: variables.$tablet-min-width) {
+    margin-bottom: 64px;
+  }
+
+  @media (min-width: variables.$desktop-min-width) {
+    margin-bottom: 86px;
+  }
+}
+
+.title {
+  margin-block: 24px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 41px;
+
+  @include mixins.on-tablet {
+    font-size: 48px;
+    line-height: 56px;
+  }
+}
+
+.subtitle {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 31px;
+
+  @include mixins.on-tablet {
+    font-size: 32px;
+    line-height: 41px;
+  }
+}
+
+.divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid variables.$elements;
+}
+
+.button {
+  cursor: pointer;
+
+  flex-grow: 1;
+
+  box-sizing: border-box;
+  height: 40px;
+
+  font-family: Mont, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  color: #fff;
+  text-align: center;
+
+  background-color: variables.$primary;
+
+  transition: all 0.3s;
+
+  &:hover {
+    box-shadow: 0 3px 13px 0 rgba(23, 32, 49, 0.4);
+  }
+
+  &--selected {
+    border: 1px solid variables.$elements;
+    color: variables.$green;
+    background-color: #fff;
+  }
+}

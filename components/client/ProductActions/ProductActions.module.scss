@@ -1,0 +1,35 @@
+@use '../../../styles/utils' as utils;
+
+.actions-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+
+  &__button {
+    flex-grow: 1;
+    border: none;
+  }
+
+  &__favorite {
+    cursor: pointer;
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    border: 1px solid utils.$icons;
+
+    background-color: #fff;
+
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: utils.$primary;
+    }
+  }
+}

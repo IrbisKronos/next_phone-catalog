@@ -1,0 +1,74 @@
+@use '../../../styles/utils' as utils;
+
+.favorites {
+  display: grid;
+
+  @include utils.page-grid;
+}
+
+.breadcrumbs {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.title {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  font-size: 32px;
+  line-height: 41px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+
+  @include utils.on-tablet {
+    font-size: 48px;
+    line-height: 56px;
+  }
+}
+
+.count {
+  grid-column: 1 / -1;
+  margin-bottom: 32px;
+  font-size: 14px;
+  line-height: 21px;
+  color: utils.$secondary;
+
+  @include utils.on-tablet {
+    margin-bottom: 40px;
+  }
+}
+
+.products {
+  grid-column: 1 / -1;
+  row-gap: 40px;
+
+  display: grid;
+
+  @include utils.page-grid;
+
+  & > * {
+    grid-column: 1 / -1;
+
+    @include utils.on-tablet {
+      grid-column: span 6;
+    }
+
+    @include utils.on-desktop {
+      grid-column: span 6;
+    }
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  margin-top: 50px;
+  font-size: 22px;
+  line-height: 30px;
+  text-align: center;
+  color: utils.$secondary;
+
+  @include utils.on-tablet {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}

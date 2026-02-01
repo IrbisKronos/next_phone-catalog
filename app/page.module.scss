@@ -1,0 +1,74 @@
+@use '../styles/utils' as utils;
+
+.section {
+  grid-column: 1 / -1;
+  margin-bottom: 56px;
+
+  @include utils.on-tablet {
+    margin-bottom: 64px;
+  }
+
+  @include utils.on-desktop {
+    margin-bottom: 80px;
+  }
+}
+
+.title {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+  font-size: 32px;
+  line-height: 41px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+
+  @include utils.on-tablet {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  @include utils.on-desktop {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  &--hidden {
+    display: none;
+  }
+}
+
+.subtitle {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+
+  @include utils.on-tablet {
+    font-size: 32px;
+    line-height: 41px;
+  }
+
+  @include utils.on-desktop {
+    grid-column: span 12;
+  }
+}
+
+.categories {
+  display: grid;
+  grid-column: 1 / -1;
+  row-gap: 32px;
+
+  @include utils.page-grid;
+
+  & > * {
+    grid-column: 1 / -1;
+
+    @include utils.on-tablet {
+      grid-column: span 4;
+    }
+
+    @include utils.on-desktop {
+      grid-column: span 8;
+    }
+  }
+}

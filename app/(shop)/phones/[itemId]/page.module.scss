@@ -1,0 +1,181 @@
+@use '../../../../styles/utils' as utils;
+
+.product {
+  display: grid;
+  
+  @include utils.page-grid;
+}
+
+.breadcrumbs {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.title {
+  grid-column: 1 / -1;
+  margin-bottom: 32px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+
+  @include utils.on-tablet {
+    font-size: 32px;
+    line-height: 41px;
+    margin-bottom: 40px;
+  }
+
+  @include utils.on-desktop {
+    font-size: 48px;
+    line-height: 56px;
+  }
+}
+
+.main {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 56px;
+
+  @include utils.page-grid;
+
+  @include utils.on-tablet {
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  @include utils.on-desktop {
+    gap: 32px;
+    margin-bottom: 80px;
+  }
+}
+
+.images {
+  grid-column: 1 / -1;
+
+  @include utils.on-tablet {
+    grid-column: 1 / 7;
+  }
+
+  @include utils.on-desktop {
+    grid-column: 1 / 13;
+  }
+}
+
+.info {
+  grid-column: 1 / -1;
+
+  @include utils.on-tablet {
+    grid-column: 7 / -1;
+  }
+
+  @include utils.on-desktop {
+    grid-column: 14 / -1;
+  }
+}
+
+.price {
+  margin-bottom: 16px;
+}
+
+.specs {
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid utils.$elements;
+  }
+
+  &__label {
+    font-size: 12px;
+    line-height: 15px;
+    color: utils.$secondary;
+  }
+
+  &__value {
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 600;
+    color: utils.$primary;
+    text-align: right;
+  }
+}
+
+.subtitle {
+  grid-column: 1 / -1;
+  margin-bottom: 16px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+
+  @include utils.on-tablet {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+.about {
+  grid-column: 1 / -1;
+  margin-bottom: 56px;
+
+  @include utils.on-tablet {
+    margin-bottom: 64px;
+  }
+
+  &__item {
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 21px;
+    color: utils.$secondary;
+  }
+}
+
+.tech {
+  grid-column: 1 / -1;
+  margin-bottom: 56px;
+
+  @include utils.on-tablet {
+    margin-bottom: 64px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+  }
+
+  &__label {
+    font-size: 14px;
+    line-height: 21px;
+    color: utils.$secondary;
+  }
+
+  &__value {
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 600;
+    color: utils.$primary;
+    text-align: right;
+  }
+}
+
+.suggested {
+  grid-column: 1 / -1;
+  margin-bottom: 80px;
+}
