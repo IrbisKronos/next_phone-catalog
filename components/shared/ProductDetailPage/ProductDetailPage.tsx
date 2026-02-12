@@ -22,7 +22,7 @@ export const ProductDetailPage: React.FC<Props> = ({
 }) => {
   return (
     <div className={styles.product}>
-      <Breadcrumbs category={product.category} productName={product.name} className={styles.breadcrumbs} />
+      <Breadcrumbs productName={product.name} className={styles.breadcrumbs} />
 
       <GoToBack className={styles.back} />
 

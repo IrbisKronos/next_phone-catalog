@@ -1,7 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getProducts } from '@/lib/api/products';
-
-const BASE_URL = 'https://nice-gadgets.com';
+import { BASE_URL } from '@/lib/constants';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getProducts();

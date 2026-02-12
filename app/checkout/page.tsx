@@ -29,6 +29,7 @@ export default function CheckoutPage() {
   const router = useRouter();
   const { items, totalPrice, clearCart, isHydrated } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Redirect if cart is empty (only after hydration)
   useEffect(() => {
@@ -39,6 +40,7 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (data: CheckoutFormData) => {
     setIsSubmitting(true);
+    setSubmitError(null);
 
     // Simulate API call delay
     await new Promise((resolve) => setTimeout(resolve, 1500));
@@ -76,7 +78,7 @@ export default function CheckoutPage() {
     } catch (error) {
       console.error('Failed to save order:', error);
       setIsSubmitting(false);
-      alert('Failed to place order. Please try again.');
+      setSubmitError('Failed to place order. Please try again.');
     }
   };
 
@@ -97,16 +99,19 @@ export default function CheckoutPage() {
   }));
 
   return (
-    <div className="container">
-      <div className={styles.checkout}>
-        <Breadcrumbs />
+    <div className={styles.checkout}>
+      <Breadcrumbs />
 
-        <h1 className={styles.checkout__title}>Checkout</h1>
+      <h1 className={styles.checkout__title}>Checkout</h1>
 
-        <div className={styles.checkout__content}>
-          <div className={styles.checkout__form}>
-            <CheckoutForm onSubmit={handleSubmit} isSubmitting={isSubmitting} />
-          </div>
+      {submitError && (
+        <p className={styles.checkout__error}>{submitError}</p>
+      )}
+
+      <div className={styles.checkout__content}>
+        <div className={styles.checkout__form}>
+          <CheckoutForm onSubmit={handleSubmit} isSubmitting={isSubmitting} />
+        </div>
 
           <div className={styles.checkout__summary}>
             <OrderSummary items={orderItems} totalPrice={totalPrice} />
@@ -118,7 +123,6 @@ export default function CheckoutPage() {
             ← Back to Cart
           </Link>
         </div>
-      </div>
     </div>
   );
 }

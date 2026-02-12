@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://nice-gadgets.com',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://nice-gadgets.com',
     siteName: 'Nice Gadgets',
   },
 };

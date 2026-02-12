@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import classNames from 'classnames';
 import styles from './ImagesCarousel.module.scss';
@@ -12,11 +12,7 @@ type Props = {
 };
 
 export const ImagesCarousel: React.FC<Props> = ({ images, name, classNameProp }) => {
-  const [mainImage, setMainImage] = useState<string>('');
-
-  useEffect(() => {
-    setMainImage(images[0]);
-  }, [images]);
+  const [mainImage, setMainImage] = useState<string>(images[0]);
 
   const chooseMainImage = (image: string) => {
     setMainImage(image);

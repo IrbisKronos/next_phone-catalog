@@ -24,7 +24,7 @@ export const CatalogPage: React.FC<Props> = ({
 }) => {
   return (
     <div className={styles.catalog}>
-      <Breadcrumbs category={category} className={styles.breadcrumbs} />
+      <Breadcrumbs className={styles.breadcrumbs} />
 
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.count}>{totalCount} models</p>

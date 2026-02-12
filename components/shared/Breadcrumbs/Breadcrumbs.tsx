@@ -11,7 +11,6 @@ type Props = {
   products?: Product[];
   classNameProps?: string;
   className?: string;
-  category?: string;
   productName?: string;
 };
 
