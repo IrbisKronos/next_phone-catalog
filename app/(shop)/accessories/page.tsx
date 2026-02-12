@@ -30,7 +30,9 @@ export default async function AccessoriesPage({ searchParams }: Props) {
   const products = await getProductsByCategory('accessories');
 
   const sort = parseSortParam(params.sort);
-  const perPage = params.perPage ? Number(params.perPage) : 16;
+  const perPage = params.perPage
+    ? (Number.isNaN(Number(params.perPage)) ? -1 : Number(params.perPage))
+    : 16;
   const currentPage = Number(params.page) || 1;
 
   const sortedProducts = sortProducts(products, sort);

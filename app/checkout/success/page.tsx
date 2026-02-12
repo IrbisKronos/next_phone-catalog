@@ -166,7 +166,7 @@ function SuccessContent() {
               <div key={item.itemId} className={styles.item}>
                 <div className={styles.item__image}>
                   <Image
-                    src={item.image}
+                    src={`/${item.image}`}
                     alt={item.name}
                     width={80}
                     height={80}

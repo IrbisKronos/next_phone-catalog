@@ -111,7 +111,9 @@ export default async function ProductPage({ params }: Props) {
         {details.description.map((desc, index) => (
           <div key={index} className={styles.about__item}>
             <h3 className={styles.about__title}>{desc.title}</h3>
-            <p className={styles.about__text}>{desc.text}</p>
+            {desc.text.map((paragraph, i) => (
+              <p key={i} className={styles.about__text}>{paragraph}</p>
+            ))}
           </div>
         ))}
       </section>

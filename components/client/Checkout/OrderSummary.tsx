@@ -30,7 +30,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
           <div key={product.itemId} className={styles.item}>
             <div className={styles.item__image}>
               <Image
-                src={product.image}
+                src={`/${product.image}`}
                 alt={product.name}
                 width={64}
                 height={64}
