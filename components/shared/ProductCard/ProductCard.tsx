@@ -43,7 +43,7 @@ export const ProductCard: React.FC<Props> = ({
         />
       </Link>
 
-      <Link href={link}>
+      <Link href={link} className={styles.productCard__titleLink}>
         <h3 className={styles.productCard__title}>{name}</h3>
       </Link>
 
