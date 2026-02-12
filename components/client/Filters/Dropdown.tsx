@@ -47,7 +47,7 @@ export const Dropdown: React.FC<Props> = ({ name, className }) => {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [openDropdown]);
+  }, []);
 
   const showOptionList = () => {
     setOpenDropdown(!openDropdown);

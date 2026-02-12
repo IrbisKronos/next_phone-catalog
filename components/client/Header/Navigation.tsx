@@ -55,7 +55,7 @@ export const Navigation: React.FC<Props> = ({ classNamesProps }) => {
             className={getLinkStyle(isActive('/phones'))}
             onClick={closeMenu}
           >
-            Phones
+            phones
           </Link>
         </li>
 

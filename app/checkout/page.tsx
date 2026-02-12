@@ -44,7 +44,7 @@ export default function CheckoutPage() {
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     // Generate order ID
-    const orderId = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    const orderId = `ORD-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
 
     // Create order object
     const order: Order = {

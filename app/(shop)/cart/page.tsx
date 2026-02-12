@@ -31,7 +31,7 @@ export default function CartPage() {
 
           <div className={styles.summary}>
             <div className={styles.summary__info}>
-              <div className={styles.summary__price}>\${totalPrice}</div>
+              <div className={styles.summary__price}>${totalPrice}</div>
               <div className={styles.summary__count}>
                 Total for {totalItems} items
               </div>
