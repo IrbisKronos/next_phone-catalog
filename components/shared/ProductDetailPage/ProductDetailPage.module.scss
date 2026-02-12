@@ -1,8 +1,8 @@
-@use '../../../../styles/utils' as utils;
+@use '../../../styles/utils' as utils;
 
 .product {
   display: grid;
-  
+
   @include utils.page-grid;
 }
 
